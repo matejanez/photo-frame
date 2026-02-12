@@ -1,14 +1,30 @@
-import { auth } from "@/auth";
-import { redirect } from "next/navigation";
+"use client";
 
-export default async function HomePage() {
-  const session = await auth();
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useSettings } from "@/hooks/useSettings";
 
-  if (!session) {
-    redirect("/login");
-  }
+export default function HomePage() {
+  const { status } = useSession();
+  const router = useRouter();
+  const { settings, loaded } = useSettings();
 
-  // If authenticated, check if there's a selected folder via a client redirect
-  // (We can't read localStorage on the server, so redirect to a client page)
-  redirect("/folders");
+  useEffect(() => {
+    if (status === "loading" || !loaded) return;
+
+    if (status === "unauthenticated") {
+      router.replace("/login");
+    } else if (settings.folderId) {
+      router.replace("/slideshow");
+    } else {
+      router.replace("/folders");
+    }
+  }, [status, loaded, settings.folderId, router]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+    </div>
+  );
 }
