@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: contain;
+}
+
+/* Prevent pull-to-refresh on mobile */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* Fullscreen slideshow */
+.slideshow-container {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Slide transitions */
+.slide-fade-enter {
+  opacity: 0;
+}
+.slide-fade-enter-active {
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+.slide-fade-exit {
+  opacity: 1;
+}
+.slide-fade-exit-active {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Progress bar */
+.progress-bar {
+  transition: width linear;
+}
+
+/* Widget backdrop */
+.widget-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Auto-hide cursor in slideshow */
+.cursor-idle {
+  cursor: none;
+}
+
+/* Hide Next.js dev error overlay — it freezes the slideshow */
+nextjs-portal {
+  display: none !important;
+}
