@@ -168,6 +168,44 @@ export function SettingsForm({ settings, onChange }: SettingsFormProps) {
 
       <section>
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/40">
+          Schedule
+        </h2>
+        <div className="divide-y divide-white/5 rounded-xl bg-white/5 px-4">
+          <Toggle
+            label="Enable schedule"
+            checked={settings.scheduleEnabled}
+            onChange={(v) => onChange({ scheduleEnabled: v })}
+          />
+          {settings.scheduleEnabled && (
+            <>
+              <div className="flex items-center justify-between py-3">
+                <span className="text-sm text-white/80">Start time</span>
+                <input
+                  type="time"
+                  value={settings.scheduleStart}
+                  onChange={(e) => onChange({ scheduleStart: e.target.value })}
+                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white focus:border-blue-500 focus:outline-none [color-scheme:dark]"
+                />
+              </div>
+              <div className="flex items-center justify-between py-3">
+                <span className="text-sm text-white/80">End time</span>
+                <input
+                  type="time"
+                  value={settings.scheduleEnd}
+                  onChange={(e) => onChange({ scheduleEnd: e.target.value })}
+                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white focus:border-blue-500 focus:outline-none [color-scheme:dark]"
+                />
+              </div>
+              <p className="py-3 text-xs text-white/40">
+                Tip: For LCD tablets, combine with your device&apos;s scheduled power on/off setting
+              </p>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-white/40">
           Data
         </h2>
         <div className="divide-y divide-white/5 rounded-xl bg-white/5 px-4">

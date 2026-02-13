@@ -7,6 +7,7 @@ import { useIdleHide } from "@/hooks/useIdleHide";
 import { useSettings } from "@/hooks/useSettings";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { useFullscreen } from "@/hooks/useFullscreen";
+import { useSchedule } from "@/hooks/useSchedule";
 import { SlideImage } from "./SlideImage";
 import { SlideshowControls } from "./SlideshowControls";
 import { SlideshowHUD } from "./SlideshowHUD";
@@ -15,7 +16,12 @@ import { ProgressBar } from "./ProgressBar";
 
 export function SlideshowEngine() {
   const { settings, loaded } = useSettings();
-  const slideshow = useSlideshow(settings);
+  const { isActive: scheduleActive } = useSchedule(
+    settings.scheduleEnabled,
+    settings.scheduleStart,
+    settings.scheduleEnd
+  );
+  const slideshow = useSlideshow(settings, scheduleActive);
   const { visible } = useIdleHide(4000);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -131,6 +137,11 @@ export function SlideshowEngine() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      {/* Schedule black overlay */}
+      {!scheduleActive && (
+        <div className="absolute inset-0 z-50 bg-black" />
+      )}
+
       {/* Current image */}
       {preloader.currentUrl && (
         <SlideImage

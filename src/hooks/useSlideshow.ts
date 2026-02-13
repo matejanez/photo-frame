@@ -13,7 +13,7 @@ interface SlideshowState {
   error: string | null;
 }
 
-export function useSlideshow(settings: SlideshowSettings) {
+export function useSlideshow(settings: SlideshowSettings, scheduleActive = true) {
   const [state, setState] = useState<SlideshowState>({
     images: [],
     currentIndex: 0,
@@ -84,7 +84,7 @@ export function useSlideshow(settings: SlideshowSettings) {
 
   // Auto-advance timer
   useEffect(() => {
-    if (!state.playing || state.images.length <= 1) return;
+    if (!state.playing || state.images.length <= 1 || !scheduleActive) return;
 
     timerRef.current = setTimeout(() => {
       setState((prev) => ({
@@ -96,7 +96,7 @@ export function useSlideshow(settings: SlideshowSettings) {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [state.playing, state.currentIndex, state.images.length, settings.slideDuration]);
+  }, [state.playing, state.currentIndex, state.images.length, settings.slideDuration, scheduleActive]);
 
   const next = useCallback(() => {
     setState((prev) => ({

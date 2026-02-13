@@ -16,6 +16,9 @@ export interface SlideshowSettings {
   showWeatherWidget: boolean;
   temperatureUnit: TemperatureUnit;
   refreshInterval: RefreshInterval; // minutes
+  scheduleEnabled: boolean;
+  scheduleStart: string; // "HH:MM" format
+  scheduleEnd: string;   // "HH:MM" format
 }
 
 export const DEFAULT_SETTINGS: SlideshowSettings = {
@@ -30,4 +33,7 @@ export const DEFAULT_SETTINGS: SlideshowSettings = {
   showWeatherWidget: true,
   temperatureUnit: "celsius",
   refreshInterval: 30,
+  scheduleEnabled: false,
+  scheduleStart: "08:00",
+  scheduleEnd: "20:00",
 };
