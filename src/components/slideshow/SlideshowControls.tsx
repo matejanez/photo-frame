@@ -23,7 +23,7 @@ export function SlideshowControls({
 
   return (
     <div
-      className={`absolute inset-x-0 bottom-8 flex items-center justify-center gap-4 transition-opacity duration-300 ${
+      className={`absolute inset-x-0 bottom-8 z-[60] flex items-center justify-center gap-4 transition-opacity duration-300 ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
